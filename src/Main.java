@@ -1,0 +1,71 @@
+public class Main {
+    public static void main(String[] args) {
+        Sala s101 = new Sala("101", false);
+
+        Student student1 = new Student("0101", "Jan", "Kowalski", "04281578258",
+                "Informatyka", "W4", 20, true, 5);
+        student1.dodajPrzedmiot("Programowanie", 5, "s. 101");
+        student1.dodajPrzedmiot("Analiza", "s. 205");
+
+
+        Student student = new Student("0202", "Bartosz", "Kowalski", "00310932615",
+                "Mechanika", "W11", 25, false, 5);
+        student.dodajPrzedmiot("Rysunek", 3, "s. 105");
+        student.dodajPrzedmiot("Budowa maszyn", "s. 245");
+
+        Wykladowca wykladowca = new Wykladowca("Anna", "Nowak", "90010112349",
+                "K123", "2027.06.30", "W4", s101, "Programowanie", 100, 10, true, 25);
+        Wykladowca wykladowca1 = new Wykladowca("Mariusz", "Nowak", "91071822879",
+                "K4523", "2027.07.30", "W4", s101, "Programowanie", 150, 30, true, 5);
+
+        Administrator admin = new Administrator("Piotr", "Lewandowski", "44051401359",
+                "K456", "2027.12.31", "W4", s101, "Referent", 5000, "Dziekanat");
+        Administrator admin1 = new Administrator("Adrian", "Krawczyk", "91091845214",
+                "K4256", "2027.12.31", "W4", s101, "Portier", 5000, "Budynek C-13");
+
+        Osoba[] osoby = {student1, student, wykladowca, wykladowca1, admin, admin1};
+
+//        int suma = 0;
+//        for (Osoba o : osoby) {
+//            System.out.println("=== " + o.pobierzRole() + " ===");
+//            o.getStan();                                   // polimorfizm
+//            System.out.println("Wynagrodzenie: " + o.obliczWynagrodzenie());
+//            suma += o.obliczWynagrodzenie();
+//
+//            if (o instanceof PracownikUczelni) {           // metoda tylko dla pracowników
+//                PracownikUczelni p = (PracownikUczelni) o;
+//                p.zajmijPrzypisanaSale();
+//                System.out.println("Karta ważna: " + p.czyKartaWazna());
+//            }
+//            System.out.println();
+//        }git
+//        System.out.println("Suma wynagrodzeń: " + suma);
+//
+//        // administrator widzi ze wykladowca zjaal sale
+//        System.out.println("Sala zajęta (widok admina): " + admin.getPrzypisanaSala().getCzyZajeta());
+//        Baza.wyswietlDanePracownikow(osoby);
+//        Baza.wyswietlDaneStudentow(osoby);
+//        Baza.wyswietlDaneGrupyOsob(osoby, "PracownikUczelni");
+//        Baza.wyswietlDaneGrupyOsob(osoby, Student.class);
+//        Baza.wyswietlDaneWszystkich(osoby);
+//        Baza.znajdzPoNazwisku(osoby, "Kowalski");
+//        Baza.znajdzPoNrIndeksu(osoby, "0101");
+//        Baza.znajdzPowyzejWartosciDorobku(osoby, 5);
+//        Baza.znajdzAdministratoraPoStanowiskuPracy(osoby, "Portier");
+
+        System.out.println("\n=== Wynagrodzenia ===");
+        for (Osoba o : osoby) {
+            System.out.println(o.pobierzRole() + " " + o.getImie() + " " + o.getNazwisko() + ": " + o.obliczWynagrodzenie());
+        }
+        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(500));
+        System.out.println(admin.obliczWynagrodzenie());
+        // zmiana strategii w trakcie działania programu
+        System.out.println("\n=== Zmiana strategii dla admina (premia) ===");
+        System.out.println("Przed: " + admin.obliczWynagrodzenie());
+        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(50000));
+        System.out.println("Po: " + admin.obliczWynagrodzenie());
+        admin.setStrategiaWynagrodzenia(new WynagrodzeniePracownikaAdministracyjnego());
+        System.out.println("Powrót do poprzedniej: " + admin.obliczWynagrodzenie());
+    }
+
+}
