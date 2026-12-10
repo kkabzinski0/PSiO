@@ -75,12 +75,13 @@ public class Main {
         ArrayList<Osoba> osoby = new ArrayList<Osoba>();
         Scanner scanner = new Scanner(System.in);
         int opcja = 0;
-        while(opcja == 0) {
-            System.out.println("Co chcesz zrobić? [1-4]");
+        while (opcja == 0) {
+            System.out.println("Co chcesz zrobić? [1-5]");
             System.out.println("1. Dodać osoby do listy");
             System.out.println("2. Wyświetlenie danych wszystkich osób");
             System.out.println("3. Zaserializować wprowadzone dane");
             System.out.println("4. Odserializować wprowadzone dane");
+            System.out.println("5. Zarządzaj stypendium");
             System.out.println("Jeśli chcesz wyjść, wpisz cokolwiek innego");
             opcja = Integer.parseInt(scanner.nextLine());
             while (opcja == 1) {
@@ -101,30 +102,86 @@ public class Main {
                 }
                 opcja = 0;
             }
-            while(opcja==2) {
+            while (opcja == 2) {
                 Osoba[] osobyTablica = osoby.toArray(new Osoba[0]);
                 Baza.wyswietlDaneWszystkich(osobyTablica);
                 opcja = 0;
             }
-            while(opcja==3) {
+            while (opcja == 3) {
                 FileOutputStream fileOutputStream = new FileOutputStream("osoby.ser");
                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
                 objectOutputStream.writeObject(osoby);
                 System.out.println("Pomyślnie zaserializowano dane!");
                 fileOutputStream.close();
                 objectOutputStream.close();
-                opcja=0;
+                opcja = 0;
             }
-            while(opcja == 4) {
+            while (opcja == 4) {
                 FileInputStream fileInputStream = new FileInputStream("osoby.ser");
                 ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
                 osoby = (ArrayList<Osoba>) objectInputStream.readObject();
                 System.out.println("Pomyślnie odserializowano dane!");
                 fileInputStream.close();
                 objectInputStream.close();
-                opcja=0;
+                opcja = 0;
+            }
+            while(opcja == 5) {
+                System.out.println("Wybierz którym studentem chcesz zarządzać:");
+                int wybor = -1;
+                boolean found = false;
+                for(int i=0;i<osoby.toArray().length;i++) {
+                    if(osoby.get(i) instanceof Student s) {
+                        found = true;
+                        System.out.println(i + ". " + s.getImie() + " " + s.getNazwisko() + " " + s.getNrIndeksu());
+                    }
+                }
+                if(!found) {
+                    System.out.println("Brak studentów do zarządzania");
+                    opcja=0;
+                    break;
+                }
+                wybor = Integer.parseInt(scanner.nextLine());
+                Student s = (Student) osoby.get(wybor);
+                System.out.println("Co chcesz zrobić?");
+                System.out.println("1. Obliczyć stypendium");
+                System.out.println("2. Zmienić strategię obliczania stypendium");
+                wybor = Integer.parseInt(scanner.nextLine());
+                if(wybor == 1) {
+                    System.out.println("Kwota stypendium: " + s.obliczStypendium());
+                }
+                if(wybor == 2) {
+                    System.out.println("Wybierz odpowiednią strategię:");
+                    System.out.println("1. Stała kwota");
+                    System.out.println("2. Obliczanie na podstawie średniej");
+                    wybor = Integer.parseInt(scanner.nextLine());
+                    if(wybor == 1) {
+                        s.setStrategiaStypendium(new ZwykleStypendium());
+                        System.out.println("Strategia zmeiniona na domyślną");
+                    }
+                    if(wybor == 2) {
+                        s.setStrategiaStypendium(new StypendiumSrednia());
+                        System.out.println("Strategia zmeiniona na obliczanie na podstawie średniej");
+
+                    }
+                }
+                opcja = 0;
+
             }
         }
+//        Student student1 = new Student("0101", "Jan", "Kowalski", "04281578258",
+//                "Informatyka", "W4", 20, true, 5);
+//        student1.dodajPrzedmiot("Programowanie", 5, "s. 101");
+//        student1.dodajPrzedmiot("Analiza", "s. 205");
+//
+//
+//        Student student = new Student("0202", "Bartosz", "Kowalski", "00310932615",
+//                "Mechanika", "W11", 25, false, 5);
+//        student.dodajPrzedmiot("Rysunek", 3, "s. 105");
+//        student.dodajPrzedmiot("Budowa maszyn", "s. 245");
+//
+//        System.out.println(student1.obliczStypendium());
+//
+//        student1.setStrategiaStypendium();
+//        System.out.println(student.obliczStypendium());
     }
-
 }

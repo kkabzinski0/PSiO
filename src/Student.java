@@ -10,6 +10,7 @@ public class Student extends Osoba implements Serializable {
     private int maxPrzedmiotow;
     private int aktualnaLiczbaPrzedmiotow;
     private Przedmiot[] przedmioty;
+    private ObliczanieStypendium strategiaStypendium;
 
     public Student() {
         super();
@@ -21,6 +22,7 @@ public class Student extends Osoba implements Serializable {
         maxPrzedmiotow = 10;
         aktualnaLiczbaPrzedmiotow = 0;
         przedmioty = new Przedmiot[maxPrzedmiotow];
+        strategiaStypendium = new ZwykleStypendium();
     }
 
     public Student(String nrIndeksu, String imie, String nazwisko, String PESEL, String kierunekStudiow, String wydzial, int liczbaZajecTygodniowo, boolean czyWyspany, int maxPrzedmiotow) {
@@ -37,6 +39,7 @@ public class Student extends Osoba implements Serializable {
         }
         this.aktualnaLiczbaPrzedmiotow = 0;
         this.przedmioty = new Przedmiot[this.maxPrzedmiotow];
+        this.strategiaStypendium=new ZwykleStypendium();
     }
 
     public String getNrIndeksu() {
@@ -81,6 +84,7 @@ public class Student extends Osoba implements Serializable {
         for (int i = 0; i < aktualnaLiczbaPrzedmiotow; i++) {
             przedmioty[i].getStan();
         }
+        System.out.println("Kwota stypendium: " + obliczStypendium());
     }
 
     public void setNrIndeksu(String nrIndeksu) {
@@ -140,6 +144,13 @@ public class Student extends Osoba implements Serializable {
             przedmioty[aktualnaLiczbaPrzedmiotow++] = new Przedmiot(nazwa, ocenaKoncowa, miejsceZajec);
         }
     }
+    public void dodajPrzedmiot(Przedmiot przedmiot) {
+        if (aktualnaLiczbaPrzedmiotow == maxPrzedmiotow) {
+            System.out.println("Nie można dodać więcej przedmiotów. Zwiększ ich ilość");
+        } else {
+            przedmioty[aktualnaLiczbaPrzedmiotow++] = przedmiot;
+        }
+    }
 
     public void usunPrzedmiot(String nazwa) {
         int indeks_przedmiotu = -1;
@@ -163,5 +174,17 @@ public class Student extends Osoba implements Serializable {
         }
         aktualnaLiczbaPrzedmiotow--;
         przedmioty = nowa;
+    }
+
+    public void setStrategiaStypendium(ObliczanieStypendium strategia) {
+        if (strategia == null) {
+            System.out.println("Strategia nie może być null. Nie zmieniam");
+            return;
+        }
+        this.strategiaStypendium= strategia;
+    }
+
+    public double obliczStypendium() {
+        return strategiaStypendium.obliczStypendium(this);
     }
 }

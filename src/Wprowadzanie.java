@@ -25,8 +25,28 @@ public class Wprowadzanie {
         System.out.println("Podaj maksymalną ilość przedmiotów jaką może mieć: ");
         int maxPrzedmiotow = Integer.parseInt(scanner.nextLine());
 
+        System.out.println("Ile przedmiotów chcesz przypisać studentowi?");
+        int lp = Integer.parseInt(scanner.nextLine());
+        Przedmiot[] przedmioty = new Przedmiot[lp];
+        Student s = new Student(nrIndeksu, osoba[0], osoba[1], osoba[2], kierunekStudiow, wydzial, lZajecTygodniowo, czyWyspany, maxPrzedmiotow);
+        for(int i=0;i<lp;i++) {
+            s.dodajPrzedmiot(wprowadzPrzedmiot());
+        }
+        return s;
+    }
 
-        return new Student(nrIndeksu, osoba[0], osoba[1], osoba[2], kierunekStudiow, wydzial, lZajecTygodniowo, czyWyspany, maxPrzedmiotow);
+    private static Przedmiot wprowadzPrzedmiot() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Podaj nazwę przedmiotu: ");
+        String nazwaPrzedmiotu = scanner.nextLine();
+
+        System.out.println("Podaj ocenę końcową (jeśli brak to wpisz -1): ");
+        int ocenaKoncowa =Integer.parseInt(scanner.nextLine());
+
+        System.out.println("Podaj miejsce zajęć: ");
+        String miejsceZajec = scanner.nextLine();
+
+        return new Przedmiot(nazwaPrzedmiotu,ocenaKoncowa,miejsceZajec);
     }
 
     private static String[] wprowadzOsobe() {
