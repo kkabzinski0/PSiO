@@ -1,8 +1,9 @@
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
 //        Sala s101 = new Sala("101", false);
 //
 //        Student student1 = new Student("0101", "Jan", "Kowalski", "04281578258",
@@ -75,9 +76,11 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         int opcja = 0;
         while(opcja == 0) {
-            System.out.println("Co chcesz zrobić? [1 lub 2]");
+            System.out.println("Co chcesz zrobić? [1-4]");
             System.out.println("1. Dodać osoby do listy");
             System.out.println("2. Wyświetlenie danych wszystkich osób");
+            System.out.println("3. Zaserializować wprowadzone dane");
+            System.out.println("4. Odserializować wprowadzone dane");
             System.out.println("Jeśli chcesz wyjść, wpisz cokolwiek innego");
             opcja = Integer.parseInt(scanner.nextLine());
             while (opcja == 1) {
@@ -85,7 +88,7 @@ public class Main {
                 System.out.println("Jaką osobę chcesz wprowadzić?");
                 System.out.println("1. Student");
                 System.out.println("2. Administrator");
-                System.out.println("1. Pracownik Uczelni");
+                System.out.println("3. Pracownik Uczelni");
                 wybor = Integer.parseInt(scanner.nextLine());
                 if (wybor == 1) {
                     osoby.add(Wprowadzanie.wprowadzStudenta());
@@ -102,6 +105,24 @@ public class Main {
                 Osoba[] osobyTablica = osoby.toArray(new Osoba[0]);
                 Baza.wyswietlDaneWszystkich(osobyTablica);
                 opcja = 0;
+            }
+            while(opcja==3) {
+                FileOutputStream fileOutputStream = new FileOutputStream("osoby.ser");
+                ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
+                objectOutputStream.writeObject(osoby);
+                System.out.println("Pomyślnie zaserializowano dane!");
+                fileOutputStream.close();
+                objectOutputStream.close();
+                opcja=0;
+            }
+            while(opcja == 4) {
+                FileInputStream fileInputStream = new FileInputStream("osoby.ser");
+                ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
+                osoby = (ArrayList<Osoba>) objectInputStream.readObject();
+                System.out.println("Pomyślnie odserializowano dane!");
+                fileInputStream.close();
+                objectInputStream.close();
+                opcja=0;
             }
         }
     }

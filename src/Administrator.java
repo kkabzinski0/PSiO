@@ -1,4 +1,6 @@
-public class Administrator extends PracownikUczelni {
+import java.io.Serializable;
+
+public class Administrator extends PracownikUczelni implements Serializable {
     private String stanowisko;
     private int pensjaMiesieczna;
     private String dzial;

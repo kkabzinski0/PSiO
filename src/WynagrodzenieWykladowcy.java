@@ -1,4 +1,6 @@
-public class WynagrodzenieWykladowcy implements ObliczanieWynagrodzenia {
+import java.io.Serializable;
+
+public class WynagrodzenieWykladowcy implements ObliczanieWynagrodzenia, Serializable {
     @Override
     public int obliczWynagrodzenie(Osoba osoba) {
         if (osoba instanceof Wykladowca w) {

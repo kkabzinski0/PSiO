@@ -1,4 +1,6 @@
-public class Wykladowca extends PracownikUczelni {
+import java.io.Serializable;
+
+public class Wykladowca extends PracownikUczelni implements Serializable {
     private String specjalizacja;
     private int stawkaGodzinowa;
     private int liczbaGodzinTygodniowo;

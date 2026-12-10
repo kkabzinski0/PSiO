@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public abstract class PracownikUczelni extends Osoba {
+public abstract class PracownikUczelni extends Osoba implements Serializable {
     private String numerKarty;
     private String dataWaznosciKarty;
     private String wydzial;

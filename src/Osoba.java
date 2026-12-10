@@ -1,7 +1,8 @@
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public abstract class Osoba {
+public abstract class Osoba implements Serializable {
     private String imie;
     private String nazwisko;
     private String PESEL;

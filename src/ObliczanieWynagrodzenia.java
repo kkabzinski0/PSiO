@@ -1,3 +1,3 @@
-public interface ObliczanieWynagrodzenia {
+public interface ObliczanieWynagrodzenia{
     int obliczWynagrodzenie(Osoba osoba);
 }

@@ -1,4 +1,6 @@
-public class WynagrodzeniePracownikaAdministracyjnego implements ObliczanieWynagrodzenia {
+import java.io.Serializable;
+
+public class WynagrodzeniePracownikaAdministracyjnego implements ObliczanieWynagrodzenia, Serializable {
     @Override
     public int obliczWynagrodzenie(Osoba osoba) {
         if (osoba instanceof Administrator a) {

@@ -1,6 +1,7 @@
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Student extends Osoba {
+public class Student extends Osoba implements Serializable {
     private String nrIndeksu;
     private String kierunekStudiow;
     private String wydzial;

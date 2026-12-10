@@ -1,4 +1,6 @@
-public class WynagrodzenieZPremia implements ObliczanieWynagrodzenia {
+import java.io.Serializable;
+
+public class WynagrodzenieZPremia implements ObliczanieWynagrodzenia, Serializable {
     private final int premia;
 
     public WynagrodzenieZPremia(int premia) {

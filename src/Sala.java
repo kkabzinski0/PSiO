@@ -1,4 +1,6 @@
-public class Sala {
+import java.io.Serializable;
+
+public class Sala implements Serializable {
     private String numerSali;
     private boolean czyZajeta;
 

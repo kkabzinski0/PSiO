@@ -1,4 +1,6 @@
-public class Przedmiot {
+import java.io.Serializable;
+
+public class Przedmiot implements Serializable {
     private String nazwa;
     private int ocenaKoncowa;
     private String miejsceZajec;
