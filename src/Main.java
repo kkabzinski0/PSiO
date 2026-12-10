@@ -1,29 +1,32 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Sala s101 = new Sala("101", false);
-
-        Student student1 = new Student("0101", "Jan", "Kowalski", "04281578258",
-                "Informatyka", "W4", 20, true, 5);
-        student1.dodajPrzedmiot("Programowanie", 5, "s. 101");
-        student1.dodajPrzedmiot("Analiza", "s. 205");
-
-
-        Student student = new Student("0202", "Bartosz", "Kowalski", "00310932615",
-                "Mechanika", "W11", 25, false, 5);
-        student.dodajPrzedmiot("Rysunek", 3, "s. 105");
-        student.dodajPrzedmiot("Budowa maszyn", "s. 245");
-
-        Wykladowca wykladowca = new Wykladowca("Anna", "Nowak", "90010112349",
-                "K123", "2027.06.30", "W4", s101, "Programowanie", 100, 10, true, 25);
-        Wykladowca wykladowca1 = new Wykladowca("Mariusz", "Nowak", "91071822879",
-                "K4523", "2027.07.30", "W4", s101, "Programowanie", 150, 30, true, 5);
-
-        Administrator admin = new Administrator("Piotr", "Lewandowski", "44051401359",
-                "K456", "2027.12.31", "W4", s101, "Referent", 5000, "Dziekanat");
-        Administrator admin1 = new Administrator("Adrian", "Krawczyk", "91091845214",
-                "K4256", "2027.12.31", "W4", s101, "Portier", 5000, "Budynek C-13");
-
-        Osoba[] osoby = {student1, student, wykladowca, wykladowca1, admin, admin1};
+//        Sala s101 = new Sala("101", false);
+//
+//        Student student1 = new Student("0101", "Jan", "Kowalski", "04281578258",
+//                "Informatyka", "W4", 20, true, 5);
+//        student1.dodajPrzedmiot("Programowanie", 5, "s. 101");
+//        student1.dodajPrzedmiot("Analiza", "s. 205");
+//
+//
+//        Student student = new Student("0202", "Bartosz", "Kowalski", "00310932615",
+//                "Mechanika", "W11", 25, false, 5);
+//        student.dodajPrzedmiot("Rysunek", 3, "s. 105");
+//        student.dodajPrzedmiot("Budowa maszyn", "s. 245");
+//
+//        Wykladowca wykladowca = new Wykladowca("Anna", "Nowak", "90010112349",
+//                "K123", "2027.06.30", "W4", s101, "Programowanie", 100, 10, true, 25);
+//        Wykladowca wykladowca1 = new Wykladowca("Mariusz", "Nowak", "91071822879",
+//                "K4523", "2027.07.30", "W4", s101, "Programowanie", 150, 30, true, 5);
+//
+//        Administrator admin = new Administrator("Piotr", "Lewandowski", "44051401359",
+//                "K456", "2027.12.31", "W4", s101, "Referent", 5000, "Dziekanat");
+//        Administrator admin1 = new Administrator("Adrian", "Krawczyk", "91091845214",
+//                "K4256", "2027.12.31", "W4", s101, "Portier", 5000, "Budynek C-13");
+//
+//        Osoba[] osoby = {student1, student, wykladowca, wykladowca1, admin, admin1};
 
 //        int suma = 0;
 //        for (Osoba o : osoby) {
@@ -53,19 +56,54 @@ public class Main {
 //        Baza.znajdzPowyzejWartosciDorobku(osoby, 5);
 //        Baza.znajdzAdministratoraPoStanowiskuPracy(osoby, "Portier");
 
-        System.out.println("\n=== Wynagrodzenia ===");
-        for (Osoba o : osoby) {
-            System.out.println(o.pobierzRole() + " " + o.getImie() + " " + o.getNazwisko() + ": " + o.obliczWynagrodzenie());
+//        System.out.println("\n=== Wynagrodzenia ===");
+//        for (Osoba o : osoby) {
+//            System.out.println(o.pobierzRole() + " " + o.getImie() + " " + o.getNazwisko() + ": " + o.obliczWynagrodzenie());
+//        }
+//        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(500));
+//        System.out.println(admin.obliczWynagrodzenie());
+//        // zmiana strategii w trakcie działania programu
+//        System.out.println("\n=== Zmiana strategii dla admina (premia) ===");
+//        System.out.println("Przed: " + admin.obliczWynagrodzenie());
+//        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(50000));
+//        System.out.println("Po: " + admin.obliczWynagrodzenie());
+//        admin.setStrategiaWynagrodzenia(new WynagrodzeniePracownikaAdministracyjnego());
+//        System.out.println("Powrót do poprzedniej: " + admin.obliczWynagrodzenie());
+
+
+        ArrayList<Osoba> osoby = new ArrayList<Osoba>();
+        Scanner scanner = new Scanner(System.in);
+        int opcja = 0;
+        while(opcja == 0) {
+            System.out.println("Co chcesz zrobić? [1 lub 2]");
+            System.out.println("1. Dodać osoby do listy");
+            System.out.println("2. Wyświetlenie danych wszystkich osób");
+            System.out.println("Jeśli chcesz wyjść, wpisz cokolwiek innego");
+            opcja = Integer.parseInt(scanner.nextLine());
+            while (opcja == 1) {
+                int wybor = 0;
+                System.out.println("Jaką osobę chcesz wprowadzić?");
+                System.out.println("1. Student");
+                System.out.println("2. Administrator");
+                System.out.println("1. Pracownik Uczelni");
+                wybor = Integer.parseInt(scanner.nextLine());
+                if (wybor == 1) {
+                    osoby.add(Wprowadzanie.wprowadzStudenta());
+                }
+                if (wybor == 2) {
+                    osoby.add(Wprowadzanie.wprowadzAdministratora());
+                }
+                if (wybor == 3) {
+                    osoby.add(Wprowadzanie.wprowadzWykladowce());
+                }
+                opcja = 0;
+            }
+            while(opcja==2) {
+                Osoba[] osobyTablica = osoby.toArray(new Osoba[0]);
+                Baza.wyswietlDaneWszystkich(osobyTablica);
+                opcja = 0;
+            }
         }
-        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(500));
-        System.out.println(admin.obliczWynagrodzenie());
-        // zmiana strategii w trakcie działania programu
-        System.out.println("\n=== Zmiana strategii dla admina (premia) ===");
-        System.out.println("Przed: " + admin.obliczWynagrodzenie());
-        admin.setStrategiaWynagrodzenia(new WynagrodzenieZPremia(50000));
-        System.out.println("Po: " + admin.obliczWynagrodzenie());
-        admin.setStrategiaWynagrodzenia(new WynagrodzeniePracownikaAdministracyjnego());
-        System.out.println("Powrót do poprzedniej: " + admin.obliczWynagrodzenie());
     }
 
 }
