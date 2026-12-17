@@ -85,6 +85,7 @@ public class Student extends Osoba implements Serializable {
             przedmioty[i].getStan();
         }
         System.out.println("Kwota stypendium: " + obliczStypendium());
+        System.out.println("Średnia: " + getSrednia());
     }
 
     public void setNrIndeksu(String nrIndeksu) {
@@ -186,5 +187,18 @@ public class Student extends Osoba implements Serializable {
 
     public double obliczStypendium() {
         return strategiaStypendium.obliczStypendium(this);
+    }
+
+    public double getSrednia() {
+        int suma = 0;
+        int lPrzedmiotow=0;
+        for(int i=0;i<aktualnaLiczbaPrzedmiotow;i++) {
+            Przedmiot przedmiot = przedmioty[i];
+            if(przedmiot.getOcenaKoncowa()!=-1) {
+                suma+=przedmiot.getOcenaKoncowa();
+                lPrzedmiotow++;
+            }
+        }
+        return (double) suma /lPrzedmiotow;
     }
 }

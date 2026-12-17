@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Baza {
     public static void wyswietlDaneWszystkich(Osoba[] baza) {
         System.out.println("--- Dane pracowników i studentów ---\n");
@@ -18,15 +20,28 @@ public class Baza {
         }
     }
 
-    public static void wyswietlDaneStudentow(Osoba[] baza) {
+    public static ArrayList<Student> wyswietlDaneStudentow(Osoba[] baza) {
         System.out.println("-- Dane studentow --\n");
+        ArrayList<Student> studenci = new ArrayList<Student>();
         for (Osoba o : baza) {
             if (o instanceof Student s) {
                 s.getStan();
                 System.out.println();
+                studenci.add(s);
             }
         }
+        return studenci;
     }
+    public static ArrayList<Student> stworzTabliceStudentow(Osoba[] baza) {
+        ArrayList<Student> studenci = new ArrayList<Student>();
+        for (Osoba o : baza) {
+            if (o instanceof Student s) {
+                studenci.add(s);
+            }
+        }
+        return studenci;
+    }
+
 
     public static void wyswietlDaneGrupyOsob(Osoba[] baza, String rodzaj) {
         System.out.println("-- Dane " + rodzaj + " --\n");
